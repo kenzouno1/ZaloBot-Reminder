@@ -6,211 +6,237 @@
 <title>Nhắc lịch âm / dương</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  /* shadcn/ui design tokens (default light theme) */
   :root {
-    --primary:#2563EB; --primary-d:#1D4ED8; --accent:#F97316;
-    --bg:#F8FAFC; --surface:#FFFFFF; --text:#1E293B; --muted:#64748B; --muted-2:#94A3B8;
-    --border:#E2E8F0; --border-strong:#CBD5E1;
-    --ok:#15803D; --ok-bg:#DCFCE7; --err:#DC2626; --err-bg:#FEE2E2;
-    --ring:#93C5FD;
-    --r-sm:10px; --r-md:14px; --r-lg:18px;
-    --sh-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.05);
-    --sh-md:0 4px 12px rgba(15,23,42,.07), 0 2px 4px rgba(15,23,42,.04);
-    --t:.18s cubic-bezier(.4,0,.2,1);
+    --background:0 0% 100%; --foreground:240 10% 3.9%;
+    --card:0 0% 100%; --card-foreground:240 10% 3.9%;
+    --primary:240 5.9% 10%; --primary-foreground:0 0% 98%;
+    --secondary:240 4.8% 95.9%; --secondary-foreground:240 5.9% 10%;
+    --muted:240 4.8% 95.9%; --muted-foreground:240 3.8% 46.1%;
+    --accent:240 4.8% 95.9%; --accent-foreground:240 5.9% 10%;
+    --destructive:0 72% 51%; --destructive-foreground:0 0% 98%;
+    --success:142 71% 45%;
+    --border:240 5.9% 90%; --input:240 5.9% 90%; --ring:240 5.9% 10%;
+    --radius:0.65rem;
   }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
   body {
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:Raleway,system-ui,"Segoe UI",sans-serif; font-size:16px; line-height:1.55;
-    display:flex; justify-content:center; padding:24px 16px 72px;
+    margin:0; background:hsl(var(--background)); color:hsl(var(--foreground));
+    font-family:Inter,system-ui,"Segoe UI",sans-serif; font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; display:flex; justify-content:center; padding:28px 16px 80px;
   }
-  .wrap { width:100%; max-width:620px; }
-  h1 { font-family:Lora,Georgia,serif; font-size:26px; font-weight:700; margin:0 0 4px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
-  h1 .ic { color:var(--primary); }
-  .sub { color:var(--muted); margin:0 0 22px; font-size:14px; }
+  .wrap { width:100%; max-width:600px; }
+  .hide { display:none !important; }
 
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:20px; margin-bottom:16px; box-shadow:var(--sh-sm); }
-  .card-h { font-size:12px; font-weight:700; margin:0 0 14px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.07em; display:flex; align-items:center; gap:8px; }
+  h1 { font-size:24px; font-weight:700; letter-spacing:-.02em; margin:0 0 6px; display:flex; align-items:center; gap:10px; }
+  .sub { color:hsl(var(--muted-foreground)); margin:0 0 24px; font-size:14px; }
+
+  /* Card */
+  .card { background:hsl(var(--card)); border:1px solid hsl(var(--border)); border-radius:var(--radius); margin-bottom:16px; box-shadow:0 1px 2px 0 rgb(0 0 0 / .04); }
+  .card-hd { padding:18px 20px 0; }
+  .card-title { font-size:15px; font-weight:600; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; }
+  .card-desc { color:hsl(var(--muted-foreground)); font-size:13px; margin-top:3px; }
+  .card-bd { padding:18px 20px; }
 
   /* Today */
-  .today { display:flex; align-items:center; gap:16px; }
-  .today .moon { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,#FFF7ED,#FFEDD5); color:var(--accent); flex:none; box-shadow:inset 0 0 0 1px #FED7AA; }
-  .today .lunar { font-family:Lora,serif; font-size:24px; font-weight:600; line-height:1.2; }
-  .today .solar { color:var(--muted); font-size:13.5px; margin-top:2px; }
-  .banner { margin-top:14px; display:flex; gap:9px; align-items:flex-start; background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:10px 12px; border-radius:var(--r-sm); font-size:13px; }
-  .banner svg { flex:none; margin-top:1px; }
+  .today { display:flex; align-items:center; gap:14px; }
+  .today .ava { width:44px; height:44px; border-radius:calc(var(--radius) - 2px); display:grid; place-items:center; background:hsl(var(--secondary)); color:hsl(var(--foreground)); flex:none; }
+  .today .lunar { font-size:20px; font-weight:700; letter-spacing:-.01em; }
+  .today .solar { color:hsl(var(--muted-foreground)); font-size:13px; margin-top:1px; }
+  .alert { margin-top:14px; display:flex; gap:9px; align-items:flex-start; border:1px solid hsl(var(--border)); border-radius:calc(var(--radius) - 2px); padding:11px 13px; font-size:13px; background:hsl(var(--secondary)); }
+  .alert svg { flex:none; margin-top:1px; }
 
-  /* Reminder items */
-  .item { border:1px solid var(--border); border-radius:var(--r-md); padding:14px; margin-bottom:10px; transition:box-shadow var(--t), border-color var(--t); }
-  .item:hover { box-shadow:var(--sh-md); border-color:var(--border-strong); }
-  .item.off { opacity:.62; }
-  .item-top { display:flex; align-items:center; gap:11px; }
-  .badge { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; }
-  .badge.lunar { background:#FFF7ED; color:var(--accent); }
-  .badge.solar { background:#EFF6FF; color:var(--primary); }
-  .item .t { font-family:Lora,serif; font-weight:600; font-size:16.5px; flex:1; min-width:0; }
-  .item .d { color:var(--muted); font-size:13px; margin-top:8px; padding-left:45px; }
-  .item .acts { display:flex; gap:6px; margin-top:10px; padding-left:45px; align-items:center; }
-  .icon-btn { width:36px; height:36px; min-width:36px; display:grid; place-items:center; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; transition:var(--t); }
-  .icon-btn:hover { color:var(--text); border-color:var(--border-strong); background:#F8FAFC; }
-  .icon-btn.del:hover { color:var(--err); border-color:#FCA5A5; background:var(--err-bg); }
+  /* Reminder item */
+  .item { display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-bottom:1px solid hsl(var(--border)); }
+  .item:last-child { border-bottom:0; }
+  .item.off { opacity:.55; }
+  .badge-ic { width:36px; height:36px; border-radius:calc(var(--radius) - 2px); display:grid; place-items:center; flex:none; background:hsl(var(--secondary)); color:hsl(var(--foreground)); }
+  .item-main { flex:1; min-width:0; }
+  .item .t { font-weight:600; font-size:14.5px; }
+  .item .d { color:hsl(var(--muted-foreground)); font-size:12.5px; margin-top:3px; }
+  .item-right { display:flex; align-items:center; gap:6px; }
+
+  /* Badge */
+  .badge { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid transparent; }
+  .badge.outline { border-color:hsl(var(--border)); color:hsl(var(--muted-foreground)); }
+  .badge.sent { background:hsl(var(--success)/.12); color:hsl(142 71% 30%); }
+  .badge.error { background:hsl(var(--destructive)/.1); color:hsl(var(--destructive)); }
+
   /* Switch */
-  .switch { margin-left:auto; display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; font-size:12.5px; color:var(--muted); }
-  .track { width:40px; height:23px; border-radius:999px; background:var(--border-strong); position:relative; transition:var(--t); flex:none; }
-  .track::after { content:""; position:absolute; top:2px; left:2px; width:19px; height:19px; border-radius:50%; background:#fff; box-shadow:var(--sh-sm); transition:var(--t); }
-  .switch.on .track { background:var(--primary); }
-  .switch.on .track::after { transform:translateX(17px); }
-  .switch.on { color:var(--primary); font-weight:600; }
-
-  /* Forms */
-  label { display:block; font-size:13px; font-weight:600; color:var(--text); margin:0 0 6px; }
-  input,select { width:100%; padding:11px 13px; border-radius:var(--r-sm); border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:15px; font-family:inherit; transition:var(--t); }
-  input:hover,select:hover { border-color:var(--muted-2); }
-  input:focus,select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--ring); }
-  .field { margin-bottom:14px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
-  .hint { font-size:12.5px; color:var(--accent); margin-top:5px; min-height:16px; font-weight:600; }
-  .pickwrap { background:#F8FAFC; border:1px dashed var(--border-strong); border-radius:var(--r-sm); padding:12px; }
+  .switch { width:38px; height:21px; border-radius:999px; background:hsl(var(--input)); position:relative; cursor:pointer; flex:none; transition:background .18s; border:0; padding:0; }
+  .switch::after { content:""; position:absolute; top:2px; left:2px; width:17px; height:17px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgb(0 0 0 / .2); transition:transform .18s; }
+  .switch[aria-checked="true"] { background:hsl(var(--primary)); }
+  .switch[aria-checked="true"]::after { transform:translateX(17px); }
+  .switch:focus-visible { outline:none; box-shadow:0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
 
   /* Buttons */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; font-family:inherit; font-size:14px; font-weight:500; height:38px; padding:0 16px; border-radius:calc(var(--radius) - 2px); border:1px solid transparent; cursor:pointer; transition:background .15s,border-color .15s,opacity .15s,transform .05s; white-space:nowrap; }
+  .btn:focus-visible { outline:none; box-shadow:0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
+  .btn:active { transform:translateY(.5px); }
+  .btn-primary { background:hsl(var(--primary)); color:hsl(var(--primary-foreground)); }
+  .btn-primary:hover { background:hsl(var(--primary)/.9); }
+  .btn-primary:disabled { opacity:.5; cursor:default; }
+  .btn-outline { background:hsl(var(--background)); border-color:hsl(var(--border)); color:hsl(var(--foreground)); }
+  .btn-outline:hover { background:hsl(var(--accent)); }
+  .btn-icon { width:34px; height:34px; padding:0; flex:none; }
+  .btn-icon.danger:hover { background:hsl(var(--destructive)/.1); color:hsl(var(--destructive)); border-color:hsl(var(--destructive)/.4); }
+
+  /* Form */
+  .label { display:block; font-size:13px; font-weight:500; margin:0 0 7px; }
+  .input,.select { width:100%; height:38px; padding:0 12px; font-family:inherit; font-size:14px; color:hsl(var(--foreground)); background:hsl(var(--background)); border:1px solid hsl(var(--input)); border-radius:calc(var(--radius) - 2px); transition:border-color .15s,box-shadow .15s; }
+  .select { -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 11px center; padding-right:34px; }
+  .input:focus,.select:focus { outline:none; border-color:hsl(var(--ring)); box-shadow:0 0 0 2px hsl(var(--ring)/.25); }
+  .input::placeholder { color:hsl(var(--muted-foreground)); }
+  .field { margin-bottom:15px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .hint { font-size:12.5px; color:hsl(var(--foreground)); margin-top:6px; min-height:16px; font-weight:500; }
+  .hint b { color:hsl(240 60% 45%); }
   .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  button.btn { border:0; border-radius:var(--r-sm); padding:12px 18px; font-size:14.5px; font-weight:700; font-family:inherit; cursor:pointer; transition:var(--t); display:inline-flex; align-items:center; gap:8px; }
-  .btn:focus-visible { outline:none; box-shadow:0 0 0 3px var(--ring); }
-  .btn-primary { background:var(--primary); color:#fff; box-shadow:var(--sh-sm); }
-  .btn-primary:hover { background:var(--primary-d); }
-  .btn-primary:active { transform:scale(.98); }
-  .btn-primary:disabled { opacity:.55; cursor:default; transform:none; }
-  .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); }
-  .btn-ghost:hover { background:#F1F5F9; }
-  .msg { font-size:13px; min-height:18px; font-weight:600; }
-  .msg.ok { color:var(--ok); } .msg.err { color:var(--err); }
+  .msg { font-size:13px; min-height:18px; font-weight:500; }
+  .msg.ok { color:hsl(142 71% 32%); } .msg.err { color:hsl(var(--destructive)); }
 
-  /* Log table */
-  table { width:100%; border-collapse:collapse; font-size:13.5px; }
-  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--border); }
-  th { color:var(--muted-2); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  /* Custom calendar (shadcn-style) */
+  .pickwrap { position:relative; }
+  .datefield { width:100%; height:38px; padding:0 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:inherit; font-size:14px; text-align:left; color:hsl(var(--foreground)); background:hsl(var(--background)); border:1px solid hsl(var(--input)); border-radius:calc(var(--radius) - 2px); cursor:pointer; transition:background .15s; }
+  .datefield:hover { background:hsl(var(--accent)); }
+  .datefield .ph { color:hsl(var(--muted-foreground)); }
+  .datefield .df-ic { color:hsl(var(--muted-foreground)); display:inline-flex; }
+  .cal { position:absolute; z-index:50; top:44px; left:0; width:312px; max-width:100%; background:hsl(var(--popover,var(--card))); border:1px solid hsl(var(--border)); border-radius:var(--radius); box-shadow:0 10px 30px -10px rgb(0 0 0 / .25), 0 2px 8px rgb(0 0 0 / .06); padding:12px; }
+  .cal-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .cal-title { font-size:13.5px; font-weight:600; }
+  .cal-nav { width:30px; height:30px; display:grid; place-items:center; border:1px solid hsl(var(--border)); background:hsl(var(--background)); border-radius:calc(var(--radius) - 4px); cursor:pointer; color:hsl(var(--foreground)); transition:background .15s; }
+  .cal-nav:hover { background:hsl(var(--accent)); }
+  .cal-week,.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+  .cal-week span { text-align:center; font-size:11px; font-weight:500; color:hsl(var(--muted-foreground)); padding:4px 0; }
+  .cal-cell { aspect-ratio:1/1; min-height:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:calc(var(--radius) - 4px); cursor:pointer; border:1px solid transparent; transition:background .12s; line-height:1; gap:2px; }
+  .cal-cell:hover { background:hsl(var(--accent)); }
+  .cal-cell.empty { cursor:default; }
+  .cal-cell.empty:hover { background:transparent; }
+  .cal-cell .sol { font-size:13px; font-weight:500; }
+  .cal-cell .lun { font-size:9.5px; color:hsl(var(--muted-foreground)); }
+  .cal-cell.mark .lun { color:hsl(240 60% 50%); font-weight:700; }
+  .cal-cell.today { border-color:hsl(var(--border)); background:hsl(var(--secondary)); }
+  .cal-cell.sel { background:hsl(var(--primary)); }
+  .cal-cell.sel .sol { color:hsl(var(--primary-foreground)); }
+  .cal-cell.sel .lun { color:hsl(var(--primary-foreground)/.7); }
+  .cal-foot { display:flex; align-items:center; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px solid hsl(var(--border)); }
+  .cal-today-btn { font-family:inherit; font-size:12.5px; font-weight:500; color:hsl(var(--foreground)); background:none; border:0; cursor:pointer; padding:2px 4px; }
+  .cal-today-btn:hover { text-decoration:underline; }
+  .cal-legend { font-size:11px; color:hsl(var(--muted-foreground)); display:inline-flex; align-items:center; gap:5px; }
+  .cal-legend .dot { width:7px; height:7px; border-radius:50%; background:hsl(240 60% 50%); display:inline-block; }
+
+  /* Table */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 4px; border-bottom:1px solid hsl(var(--border)); }
+  tr:last-child td { border-bottom:0; }
+  th { color:hsl(var(--muted-foreground)); font-weight:500; font-size:12px; }
   td .num { font-variant-numeric:tabular-nums; }
-  .tag { font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:4px; }
-  .tag.sent { background:var(--ok-bg); color:var(--ok); }
-  .tag.error { background:var(--err-bg); color:var(--err); }
 
-  details summary { cursor:pointer; color:var(--muted); font-size:13px; font-weight:600; list-style:none; display:flex; align-items:center; gap:8px; }
+  details summary { cursor:pointer; font-size:13px; font-weight:500; list-style:none; display:flex; align-items:center; gap:8px; color:hsl(var(--foreground)); }
   details summary::-webkit-details-marker { display:none; }
-  details[open] summary .chev { transform:rotate(90deg); }
-  .chev { transition:var(--t); }
-  .meta { color:var(--muted); font-size:13.5px; }
-  .hide { display:none; }
+  details[open] .chev { transform:rotate(90deg); }
+  .chev { transition:transform .18s; color:hsl(var(--muted-foreground)); }
+  .meta { color:hsl(var(--muted-foreground)); font-size:13px; }
 
-  @media (max-width:430px){ .grid3{ grid-template-columns:1fr; } h1{ font-size:23px; } }
-  @media (prefers-reduced-motion:reduce){ *{ transition:none!important; } .btn-primary:active{ transform:none; } }
+  @media (max-width:440px){ .grid3{ grid-template-columns:1fr; } h1{ font-size:21px; } .cal{ width:290px; } }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1><span class="ic" id="icTitle"></span> Nhắc lịch âm / dương</h1>
+  <h1><span id="icTitle"></span> Nhắc lịch âm / dương</h1>
   <p class="sub">Tạo nhiều mục nhắc theo lịch Âm/Dương, lặp hàng tháng hoặc hàng năm, chọn giờ gửi và báo trước. Gửi tự động qua Zalo.</p>
 
   <!-- Today -->
   <section class="card">
-    <div class="card-h"><span id="icToday"></span> Hôm nay</div>
-    <div class="today">
-      <div class="moon" id="moonIc"></div>
-      <div>
-        <div class="lunar" id="todayLunar">…</div>
-        <div class="solar" id="todaySolar"></div>
+    <div class="card-bd">
+      <div class="today">
+        <div class="ava" id="moonIc"></div>
+        <div><div class="lunar" id="todayLunar">…</div><div class="solar" id="todaySolar"></div></div>
       </div>
+      <div class="alert hide" id="chatWarn"><span id="icWarn"></span><span>Chưa có chat_id Zalo — hãy nhắn cho bot 1 tin để đăng ký nhận thông báo.</span></div>
     </div>
-    <div class="banner hide" id="chatWarn"><span id="icWarn"></span><span>Chưa có chat_id Zalo — hãy nhắn cho bot 1 tin để đăng ký nhận thông báo.</span></div>
   </section>
 
   <!-- List -->
   <section class="card">
-    <div class="card-h"><span id="icList"></span> Danh sách nhắc</div>
-    <div id="list"><p class="meta">Đang tải…</p></div>
+    <div class="card-hd"><div class="card-title"><span id="icList"></span> Danh sách nhắc</div></div>
+    <div class="card-bd" id="list"><p class="meta">Đang tải…</p></div>
   </section>
 
   <!-- Form -->
   <section class="card">
-    <div class="card-h"><span id="icForm"></span> <span id="formTitle">Thêm mục nhắc</span></div>
-    <div class="field">
-      <label for="f_title">Tiêu đề</label>
-      <input type="text" id="f_title" placeholder="vd: Rằm, Giỗ ông, Sinh nhật mẹ" autocomplete="off" />
+    <div class="card-hd">
+      <div class="card-title"><span id="icForm"></span> <span id="formTitle">Thêm mục nhắc</span></div>
+      <div class="card-desc">Chọn lịch, kiểu lặp, ngày, giờ gửi và thời gian báo trước.</div>
     </div>
-    <div class="grid2">
-      <div class="field">
-        <label for="f_calendar">Lịch</label>
-        <select id="f_calendar"><option value="lunar">Âm lịch</option><option value="solar">Dương lịch</option></select>
+    <div class="card-bd">
+      <div class="field"><label class="label" for="f_title">Tiêu đề</label><input class="input" type="text" id="f_title" placeholder="vd: Rằm, Giỗ ông, Sinh nhật mẹ" autocomplete="off" /></div>
+      <div class="grid2">
+        <div class="field"><label class="label" for="f_calendar">Lịch</label><select class="select" id="f_calendar"><option value="lunar">Âm lịch</option><option value="solar">Dương lịch</option></select></div>
+        <div class="field"><label class="label" for="f_recurrence">Lặp lại</label><select class="select" id="f_recurrence"><option value="monthly">Hàng tháng</option><option value="yearly">Hàng năm</option></select></div>
       </div>
-      <div class="field">
-        <label for="f_recurrence">Lặp lại</label>
-        <select id="f_recurrence"><option value="monthly">Hàng tháng</option><option value="yearly">Hàng năm</option></select>
-      </div>
-    </div>
 
-    <div class="field">
-      <label for="f_date">Chọn ngày (dương lịch) — tự suy ra ngày cần nhắc</label>
-      <div class="pickwrap">
-        <input type="date" id="f_date" />
-        <div class="hint" id="dateHint"></div>
+      <div class="field">
+        <label class="label">Chọn ngày trên lịch — tự suy ra ngày cần nhắc</label>
+        <div class="pickwrap" id="pickwrap">
+          <button type="button" class="datefield" id="dateField" aria-haspopup="dialog" aria-expanded="false">
+            <span id="dateFieldText" class="ph">Bấm để chọn ngày…</span><span class="df-ic" id="icCal2"></span>
+          </button>
+          <div class="cal hide" id="cal" role="dialog" aria-label="Chọn ngày">
+            <div class="cal-h">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="Tháng trước"></button>
+              <div class="cal-title" id="calTitle"></div>
+              <button type="button" class="cal-nav" id="calNext" aria-label="Tháng sau"></button>
+            </div>
+            <div class="cal-week" id="calWeek"></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-foot"><button type="button" class="cal-today-btn" id="calToday">Về hôm nay</button><span class="cal-legend"><i class="dot"></i> mùng 1 / rằm</span></div>
+          </div>
+          <input type="hidden" id="f_date" />
+          <div class="hint" id="dateHint"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="grid2">
-      <div class="field">
-        <label for="f_day">Ngày (1–31)</label>
-        <input type="number" id="f_day" min="1" max="31" value="15" inputmode="numeric" />
+      <div class="grid2">
+        <div class="field"><label class="label" for="f_day">Ngày (1–31)</label><input class="input" type="number" id="f_day" min="1" max="31" value="15" inputmode="numeric" /></div>
+        <div class="field hide" id="monthField"><label class="label" for="f_month">Tháng (1–12)</label><input class="input" type="number" id="f_month" min="1" max="12" value="1" inputmode="numeric" /></div>
       </div>
-      <div class="field hide" id="monthField">
-        <label for="f_month">Tháng (1–12)</label>
-        <input type="number" id="f_month" min="1" max="12" value="1" inputmode="numeric" />
+      <div class="grid3">
+        <div class="field"><label class="label" for="f_send">Giờ gửi</label><input class="input" type="time" id="f_send" value="07:00" step="3600" /></div>
+        <div class="field"><label class="label" for="f_leadDays">Báo trước (ngày)</label><input class="input" type="number" id="f_leadDays" min="0" max="365" value="0" inputmode="numeric" /></div>
+        <div class="field"><label class="label" for="f_leadHours">Báo trước (giờ)</label><input class="input" type="number" id="f_leadHours" min="0" max="23" value="0" inputmode="numeric" /></div>
       </div>
-    </div>
 
-    <div class="grid3">
-      <div class="field">
-        <label for="f_send">Giờ gửi</label>
-        <input type="time" id="f_send" value="07:00" step="3600" />
+      <div class="row">
+        <button class="btn btn-primary" id="saveBtn"><span id="icSave"></span><span id="saveLabel">Thêm</span></button>
+        <button class="btn btn-outline hide" id="cancelBtn">Huỷ</button>
+        <button class="btn btn-outline" id="testBtn"><span id="icTest"></span> Gửi thử</button>
+        <span class="msg" id="formMsg"></span>
       </div>
-      <div class="field">
-        <label for="f_leadDays">Báo trước (ngày)</label>
-        <input type="number" id="f_leadDays" min="0" max="365" value="0" inputmode="numeric" />
-      </div>
-      <div class="field">
-        <label for="f_leadHours">Báo trước (giờ)</label>
-        <input type="number" id="f_leadHours" min="0" max="23" value="0" inputmode="numeric" />
-      </div>
-    </div>
-
-    <div class="row">
-      <button class="btn btn-primary" id="saveBtn"><span id="icSave"></span><span id="saveLabel">Thêm</span></button>
-      <button class="btn btn-ghost hide" id="cancelBtn">Huỷ</button>
-      <button class="btn btn-ghost" id="testBtn"><span id="icTest"></span> Gửi thử</button>
-      <span class="msg" id="formMsg"></span>
     </div>
   </section>
 
   <!-- Settings -->
-  <section class="card">
-    <details>
-      <summary><span class="chev" id="icChev"></span> Kết nối &amp; bảo mật</summary>
-      <div style="margin-top:14px">
-        <div class="field"><label for="apiUrl">Worker API URL</label><input type="text" id="apiUrl" /></div>
-        <div class="field"><label for="adminKey">Admin key (nếu Worker đặt ADMIN_KEY)</label><input type="password" id="adminKey" placeholder="bỏ trống nếu chưa đặt" autocomplete="off" /></div>
-        <span class="msg" id="cfgMsg"></span>
-      </div>
-    </details>
-  </section>
+  <section class="card"><div class="card-bd"><details>
+    <summary><span class="chev" id="icChev"></span> Kết nối &amp; bảo mật</summary>
+    <div style="margin-top:14px">
+      <div class="field"><label class="label" for="apiUrl">Worker API URL</label><input class="input" type="text" id="apiUrl" /></div>
+      <div class="field"><label class="label" for="adminKey">Admin key (nếu Worker đặt ADMIN_KEY)</label><input class="input" type="password" id="adminKey" placeholder="bỏ trống nếu chưa đặt" autocomplete="off" /></div>
+      <span class="msg" id="cfgMsg"></span>
+    </div>
+  </details></div></section>
 
   <!-- Log -->
   <section class="card">
-    <div class="card-h"><span id="icLog"></span> Lịch sử gửi gần đây</div>
-    <table>
-      <thead><tr><th>Ngày gửi</th><th>Mục</th><th>Trạng thái</th></tr></thead>
-      <tbody id="logBody"><tr><td colspan="3" class="meta">…</td></tr></tbody>
-    </table>
+    <div class="card-hd"><div class="card-title"><span id="icLog"></span> Lịch sử gửi gần đây</div></div>
+    <div class="card-bd">
+      <table><thead><tr><th>Ngày gửi</th><th>Mục</th><th>Trạng thái</th></tr></thead><tbody id="logBody"><tr><td colspan="3" class="meta">…</td></tr></tbody></table>
+    </div>
   </section>
 </div>
 
@@ -218,8 +244,8 @@
 const DEFAULT_API = "https://am-lich-reminder.systemadmin-cbc.workers.dev";
 const $ = (id) => document.getElementById(id);
 
-/* ---- Lucide-style inline SVG icons (no emoji) ---- */
-const P = (d, sw=1.75) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+/* ---- Lucide inline icons ---- */
+const P = (d, sw=2) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
   cal: P('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
   moon: P('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
@@ -231,182 +257,196 @@ const ICON = {
   edit: P('<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
   trash: P('<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'),
   send: P('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'),
-  warn: P('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>', 2),
+  warn: P('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>'),
   chev: P('<path d="m9 6 6 6-6 6"/>'),
-  check: P('<path d="M20 6 9 17l-5-5"/>', 2.5),
-  x: P('<path d="M18 6 6 18M6 6l12 12"/>', 2.5),
+  cl: P('<path d="m15 18-6-6 6-6"/>'),
+  cr: P('<path d="m9 18 6-6-6-6"/>'),
+  check: P('<path d="M20 6 9 17l-5-5"/>'),
+  x: P('<path d="M18 6 6 18M6 6l12 12"/>'),
 };
-// gắn icon tĩnh
-$("icTitle").innerHTML = ICON.cal; $("icToday").innerHTML = ICON.clock; $("moonIc").innerHTML = ICON.moon;
-$("icList").innerHTML = ICON.list; $("icForm").innerHTML = ICON.plus; $("icSave").innerHTML = ICON.plus;
-$("icTest").innerHTML = ICON.send; $("icLog").innerHTML = ICON.clock; $("icChev").innerHTML = ICON.chev;
-$("icWarn").innerHTML = ICON.warn;
+$("icTitle").innerHTML=ICON.cal; $("moonIc").innerHTML=ICON.moon; $("icList").innerHTML=ICON.list;
+$("icForm").innerHTML=ICON.plus; $("icSave").innerHTML=ICON.plus; $("icTest").innerHTML=ICON.send;
+$("icLog").innerHTML=ICON.clock; $("icChev").innerHTML=ICON.chev; $("icWarn").innerHTML=ICON.warn;
+$("icCal2").innerHTML=ICON.cal; $("calPrev").innerHTML=ICON.cl; $("calNext").innerHTML=ICON.cr;
 
-const apiUrlEl = $("apiUrl"), adminKeyEl = $("adminKey");
-apiUrlEl.value = localStorage.getItem("api_url") || DEFAULT_API;
-adminKeyEl.value = localStorage.getItem("admin_key") || "";
-apiUrlEl.onchange = () => { localStorage.setItem("api_url", apiUrlEl.value.trim()); loadAll(); };
-adminKeyEl.onchange = () => localStorage.setItem("admin_key", adminKeyEl.value);
-const apiBase = () => (apiUrlEl.value.trim() || DEFAULT_API).replace(/\/+$/, "");
+/* ---- Âm lịch (Hồ Ngọc Đức) — bản gọn cho lịch hiển thị ---- */
+function jdFromDate(dd,mm,yy){const a=Math.floor((14-mm)/12),y=yy+4800-a,m=mm+12*a-3;let jd=dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;if(jd<2299161)jd=dd+Math.floor((153*m+2)/5)+365*y+Math.floor(y/4)-32083;return jd;}
+function NewMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,dr=Math.PI/180;let J1=2415020.75933+29.53058868*k+1.178e-4*T2-1.55e-7*T3;J1+=3.3e-4*Math.sin((166.56+132.87*T-9.173e-3*T2)*dr);const M=359.2242+29.10535608*k-3.33e-5*T2-3.47e-6*T3,Mp=306.0253+385.81691806*k+.0107306*T2+1.236e-5*T3,F=21.2964+390.67050646*k-1.6528e-3*T2-2.39e-6*T3;let C=(.1734-3.93e-4*T)*Math.sin(M*dr)+.0021*Math.sin(2*dr*M);C+=-.4068*Math.sin(Mp*dr)+.0161*Math.sin(2*dr*Mp)-4e-4*Math.sin(3*dr*Mp)+.0104*Math.sin(2*dr*F)-.0051*Math.sin(dr*(M+Mp))-.0074*Math.sin(dr*(M-Mp))+4e-4*Math.sin(dr*(2*F+M))-4e-4*Math.sin(dr*(2*F-M))-6e-4*Math.sin(dr*(2*F+Mp))+.001*Math.sin(dr*(2*F-Mp))+5e-4*Math.sin(dr*(2*Mp+M));let dt;if(T<-11)dt=.001+8.39e-4*T+2.261e-4*T2-8.45e-6*T3-8.1e-8*T*T3;else dt=-2.78e-4+2.65e-4*T+2.62e-4*T2;return Math.floor(J1+C-dt+.5+7/24);}
+function SunLong(j){const T=(j-2451545.5-7/24)/36525,T2=T*T,dr=Math.PI/180,M=357.5291+35999.0503*T-1.559e-4*T2-4.8e-7*T*T2,L0=280.46645+36000.76983*T+3.032e-4*T2;let DL=(1.9146-4.817e-3*T-1.4e-5*T2)*Math.sin(dr*M)+(.019993-1.01e-4*T)*Math.sin(2*dr*M)+2.9e-4*Math.sin(3*dr*M);let L=(L0+DL)*dr;L-=Math.PI*2*Math.floor(L/(Math.PI*2));return Math.floor(L/Math.PI*6);}
+function LM11(yy){const off=jdFromDate(31,12,yy)-2415021,k=Math.floor(off/29.530588853);let nm=NewMoon(k);if(SunLong(nm)>=9)nm=NewMoon(k-1);return nm;}
+function leapOff(a11){const k=Math.floor((a11-2415021.076998695)/29.530588853+.5);let last=0,i=1,arc=SunLong(NewMoon(k+i));do{last=arc;i++;arc=SunLong(NewMoon(k+i));}while(arc!==last&&i<14);return i-1;}
+function toLunar(dd,mm,yy){const dn=jdFromDate(dd,mm,yy),k=Math.floor((dn-2415021.076998695)/29.530588853);let ms=NewMoon(k+1);if(ms>dn)ms=NewMoon(k);let a11=LM11(yy),b11=a11,ly;if(a11>=ms){ly=yy;a11=LM11(yy-1);}else{ly=yy+1;b11=LM11(yy+1);}const ld=dn-ms+1,diff=Math.floor((ms-a11)/29);let leap=0,lmo=diff+11;if(b11-a11>365){const lo=leapOff(a11);if(diff>=lo){lmo=diff+10;if(diff===lo)leap=1;}}if(lmo>12)lmo-=12;return{day:ld,month:lmo,leap};}
 
-let editingId = null;
-const setMsg = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
-const pad = (n) => String(n).padStart(2, "0");
-const humanLead = (d, h) => { const p=[]; if(d)p.push(d+" ngày"); if(h)p.push(h+" giờ"); return p.join(" ")||"đúng hôm đó"; };
+const apiUrlEl=$("apiUrl"),adminKeyEl=$("adminKey");
+apiUrlEl.value=localStorage.getItem("api_url")||DEFAULT_API;
+adminKeyEl.value=localStorage.getItem("admin_key")||"";
+apiUrlEl.onchange=()=>{localStorage.setItem("api_url",apiUrlEl.value.trim());loadAll();};
+adminKeyEl.onchange=()=>localStorage.setItem("admin_key",adminKeyEl.value);
+const apiBase=()=>(apiUrlEl.value.trim()||DEFAULT_API).replace(/\/+$/,"");
 
-$("f_recurrence").onchange = () => { $("monthField").classList.toggle("hide", $("f_recurrence").value!=="yearly"); if($("f_date").value) onDate(); };
-$("f_calendar").onchange = () => { if($("f_date").value) onDate(); };
+let editingId=null;
+const setMsg=(el,t,ok)=>{el.textContent=t;el.className="msg "+(ok?"ok":"err");};
+const pad=(n)=>String(n).padStart(2,"0");
+const humanLead=(d,h)=>{const p=[];if(d)p.push(d+" ngày");if(h)p.push(h+" giờ");return p.join(" ")||"đúng hôm đó";};
 
-async function onDate() {
-  const v = $("f_date").value; if (!v) return;
-  const yearly = $("f_recurrence").value === "yearly";
-  if ($("f_calendar").value === "lunar") {
-    try {
-      const l = await (await fetch(apiBase() + "/api/lunar?date=" + v)).json();
-      if (l.error) { $("dateHint").textContent = l.error; return; }
-      $("f_day").value = l.day; if (yearly) $("f_month").value = l.month;
-      $("dateHint").textContent = "→ Âm lịch " + l.label + (yearly ? "" : " · lấy ngày " + l.day);
-    } catch { $("dateHint").textContent = "Không gọi được API đổi lịch."; }
-  } else {
-    const [y, m, d] = v.split("-").map(Number);
-    $("f_day").value = d; if (yearly) $("f_month").value = m;
-    $("dateHint").textContent = "→ Dương lịch " + d + "/" + m + (yearly ? "/" + y : "");
+/* ---- Custom calendar ---- */
+const today=new Date();
+let calY=today.getFullYear(), calM=today.getMonth()+1; // 1-12
+const WD=["T2","T3","T4","T5","T6","T7","CN"];
+$("calWeek").innerHTML=WD.map((w)=>`<span>${w}</span>`).join("");
+
+function renderCal(){
+  $("calTitle").textContent="Tháng "+calM+"/"+calY;
+  const first=new Date(calY,calM-1,1);
+  const offset=(first.getDay()+6)%7; // Monday-start
+  const dim=new Date(calY,calM,0).getDate();
+  const sel=$("f_date").value;
+  let cells="";
+  for(let i=0;i<offset;i++) cells+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=dim;d++){
+    const l=toLunar(d,calM,calY);
+    const iso=`${calY}-${pad(calM)}-${pad(d)}`;
+    const isToday=(d===today.getDate()&&calM===today.getMonth()+1&&calY===today.getFullYear());
+    const isSel=(iso===sel);
+    const mark=(l.day===1||l.day===15);
+    const lunTxt=l.day===1?("1/"+l.month):l.day;
+    cells+=`<div class="cal-cell${isSel?" sel":isToday?" today":""}${mark?" mark":""}" data-d="${d}">
+      <span class="sol">${d}</span><span class="lun">${lunTxt}</span></div>`;
+  }
+  $("calGrid").innerHTML=cells;
+}
+$("calGrid").onclick=(e)=>{
+  const c=e.target.closest(".cal-cell"); if(!c||c.classList.contains("empty"))return;
+  const d=Number(c.dataset.d);
+  $("f_date").value=`${calY}-${pad(calM)}-${pad(d)}`;
+  $("dateFieldText").textContent=`${pad(d)}/${pad(calM)}/${calY}`;
+  $("dateFieldText").classList.remove("ph");
+  renderCal(); onDate(); closeCal();
+};
+$("calPrev").onclick=()=>{ if(--calM<1){calM=12;calY--;} renderCal(); };
+$("calNext").onclick=()=>{ if(++calM>12){calM=1;calY++;} renderCal(); };
+$("calToday").onclick=()=>{ calY=today.getFullYear(); calM=today.getMonth()+1; renderCal(); };
+function openCal(){ const s=$("f_date").value; if(s){const[y,m]=s.split("-").map(Number);calY=y;calM=m;} renderCal(); $("cal").classList.remove("hide"); $("dateField").setAttribute("aria-expanded","true"); }
+function closeCal(){ $("cal").classList.add("hide"); $("dateField").setAttribute("aria-expanded","false"); }
+$("dateField").onclick=()=>{ $("cal").classList.contains("hide")?openCal():closeCal(); };
+document.addEventListener("click",(e)=>{ if(!$("pickwrap").contains(e.target)) closeCal(); });
+
+$("f_recurrence").onchange=()=>{ $("monthField").classList.toggle("hide",$("f_recurrence").value!=="yearly"); if($("f_date").value)onDate(); };
+$("f_calendar").onchange=()=>{ if($("f_date").value)onDate(); };
+
+async function onDate(){
+  const v=$("f_date").value; if(!v)return;
+  const yearly=$("f_recurrence").value==="yearly";
+  const [y,m,d]=v.split("-").map(Number);
+  if($("f_calendar").value==="lunar"){
+    const l=toLunar(d,m,y);
+    $("f_day").value=l.day; if(yearly)$("f_month").value=l.month;
+    $("dateHint").innerHTML=`→ Âm lịch <b>${l.day}/${l.month}${l.leap?" (nhuận)":""}</b>`+(yearly?"":` · lấy ngày ${l.day}`);
+  }else{
+    $("f_day").value=d; if(yearly)$("f_month").value=m;
+    $("dateHint").innerHTML=`→ Dương lịch <b>${d}/${m}${yearly?"/"+y:""}</b>`;
   }
 }
-$("f_date").onchange = onDate;
 
-function ruleText(r) {
-  const cal = r.calendar === "lunar" ? "Âm lịch" : "Dương lịch";
-  const when = r.recurrence === "yearly" ? `Hàng năm · ${r.day}/${r.month}` : `Hàng tháng · ngày ${r.day}`;
-  const send = ` · gửi ${pad(r.send_hour ?? 7)}:00`;
-  const total = (r.lead_days||0)*24 + (r.lead_hours||0);
-  const lead = total > 0 ? ` · báo trước ${humanLead(r.lead_days||0, r.lead_hours||0)}` : "";
+function ruleText(r){
+  const cal=r.calendar==="lunar"?"Âm lịch":"Dương lịch";
+  const when=r.recurrence==="yearly"?`Hàng năm · ${r.day}/${r.month}`:`Hàng tháng · ngày ${r.day}`;
+  const send=` · gửi ${pad(r.send_hour??7)}:00`;
+  const total=(r.lead_days||0)*24+(r.lead_hours||0);
+  const lead=total>0?` · báo trước ${humanLead(r.lead_days||0,r.lead_hours||0)}`:"";
   return `${cal} · ${when}${send}${lead}`;
 }
 
-async function apiPost(body) {
-  const r = await fetch(apiBase() + "/api/reminders", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Admin-Key": adminKeyEl.value || "" },
-    body: JSON.stringify(body),
-  });
-  return { ok: r.ok, data: await r.json().catch(() => ({})) };
+async function apiPost(body){
+  const r=await fetch(apiBase()+"/api/reminders",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Key":adminKeyEl.value||""},body:JSON.stringify(body)});
+  return {ok:r.ok,data:await r.json().catch(()=>({}))};
 }
 
-async function loadAll() {
-  try {
-    const data = await (await fetch(apiBase() + "/api/reminders")).json();
-    if (data.today) {
-      $("todayLunar").textContent = "Âm lịch " + data.today.lunar;
-      $("todaySolar").textContent = "Dương lịch " + data.today.solar;
-    }
-    $("chatWarn").classList.toggle("hide", !!data.chatConfigured);
-    if (data.adminRequired && !adminKeyEl.value) setMsg($("cfgMsg"), "Worker yêu cầu admin key để lưu.", false);
-    renderList(data.reminders || []);
-  } catch (e) {
-    $("list").innerHTML = '<p class="msg err">Không kết nối được Worker API. Kiểm tra URL ở phần Kết nối.</p>';
-  }
+async function loadAll(){
+  try{
+    const data=await (await fetch(apiBase()+"/api/reminders")).json();
+    if(data.today){ $("todayLunar").textContent="Âm lịch "+data.today.lunar; $("todaySolar").textContent="Dương lịch "+data.today.solar; }
+    $("chatWarn").classList.toggle("hide",!!data.chatConfigured);
+    if(data.adminRequired&&!adminKeyEl.value) setMsg($("cfgMsg"),"Worker yêu cầu admin key để lưu.",false);
+    renderList(data.reminders||[]);
+  }catch(e){ $("list").innerHTML='<p class="msg err">Không kết nối được Worker API. Kiểm tra URL ở phần Kết nối.</p>'; }
   loadLog();
 }
 
-function renderList(items) {
-  window.__items = items;
-  if (!items.length) { $("list").innerHTML = '<p class="meta">Chưa có mục nào. Thêm bên dưới.</p>'; return; }
-  $("list").innerHTML = items.map((r) => {
-    const ic = r.calendar === "lunar" ? ICON.moon : ICON.sun;
+function renderList(items){
+  window.__items=items;
+  if(!items.length){ $("list").innerHTML='<p class="meta">Chưa có mục nào. Thêm bên dưới.</p>'; return; }
+  $("list").innerHTML=items.map((r)=>{
+    const ic=r.calendar==="lunar"?ICON.moon:ICON.sun;
     return `<div class="item ${r.enabled?"":"off"}">
-      <div class="item-top">
-        <span class="badge ${r.calendar}">${ic}</span>
-        <span class="t">${esc(r.title)}</span>
-        <span class="switch ${r.enabled?"on":""}" role="switch" aria-checked="${r.enabled?"true":"false"}" tabindex="0"
-              onclick='toggleItem(${r.id}, ${r.enabled?0:1})'>${r.enabled?"Bật":"Tắt"}<span class="track"></span></span>
-      </div>
-      <div class="d">${ruleText(r)}</div>
-      <div class="acts">
-        <button class="icon-btn" aria-label="Sửa ${esc(r.title)}" onclick='editItem(${r.id})'>${ICON.edit}</button>
-        <button class="icon-btn del" aria-label="Xoá ${esc(r.title)}" onclick='delItem(${r.id})'>${ICON.trash}</button>
+      <span class="badge-ic">${ic}</span>
+      <div class="item-main"><div class="t">${esc(r.title)}</div><div class="d">${ruleText(r)}</div></div>
+      <div class="item-right">
+        <button class="switch" role="switch" aria-checked="${r.enabled?"true":"false"}" aria-label="Bật/tắt ${esc(r.title)}" onclick='toggleItem(${r.id}, ${r.enabled?0:1})'></button>
+        <button class="btn btn-outline btn-icon" aria-label="Sửa ${esc(r.title)}" onclick='editItem(${r.id})'>${ICON.edit}</button>
+        <button class="btn btn-outline btn-icon danger" aria-label="Xoá ${esc(r.title)}" onclick='delItem(${r.id})'>${ICON.trash}</button>
       </div>
     </div>`;
   }).join("");
 }
 
-function readForm() {
-  const sendHour = Number(($("f_send").value || "07:00").split(":")[0]);
-  return { title: $("f_title").value.trim(), calendar: $("f_calendar").value, recurrence: $("f_recurrence").value,
-    day: Number($("f_day").value), month: Number($("f_month").value), sendHour,
-    leadDays: Number($("f_leadDays").value), leadHours: Number($("f_leadHours").value) };
+function readForm(){
+  const sendHour=Number(($("f_send").value||"07:00").split(":")[0]);
+  return {title:$("f_title").value.trim(),calendar:$("f_calendar").value,recurrence:$("f_recurrence").value,day:Number($("f_day").value),month:Number($("f_month").value),sendHour,leadDays:Number($("f_leadDays").value),leadHours:Number($("f_leadHours").value)};
 }
 
-$("saveBtn").onclick = async () => {
-  const f = readForm();
-  if (!f.title) { setMsg($("formMsg"), "Nhập tiêu đề.", false); $("f_title").focus(); return; }
-  const body = editingId ? { op:"update", id:editingId, ...f } : { op:"create", ...f };
-  $("saveBtn").disabled = true; setMsg($("formMsg"), "Đang lưu…", true);
-  const { ok, data } = await apiPost(body);
-  $("saveBtn").disabled = false;
-  if (ok && data.ok) { setMsg($("formMsg"), "Đã lưu", true); resetForm(); loadAll(); }
-  else setMsg($("formMsg"), data.error || "Lưu thất bại.", false);
+$("saveBtn").onclick=async()=>{
+  const f=readForm();
+  if(!f.title){ setMsg($("formMsg"),"Nhập tiêu đề.",false); $("f_title").focus(); return; }
+  const body=editingId?{op:"update",id:editingId,...f}:{op:"create",...f};
+  $("saveBtn").disabled=true; setMsg($("formMsg"),"Đang lưu…",true);
+  const {ok,data}=await apiPost(body); $("saveBtn").disabled=false;
+  if(ok&&data.ok){ setMsg($("formMsg"),"Đã lưu",true); resetForm(); loadAll(); }
+  else setMsg($("formMsg"),data.error||"Lưu thất bại.",false);
 };
 
-window.editItem = (id) => {
-  const r = (window.__items||[]).find((x) => x.id === id); if (!r) return;
-  editingId = id;
-  $("f_title").value = r.title; $("f_calendar").value = r.calendar; $("f_recurrence").value = r.recurrence;
+window.editItem=(id)=>{
+  const r=(window.__items||[]).find((x)=>x.id===id); if(!r)return;
+  editingId=id;
+  $("f_title").value=r.title; $("f_calendar").value=r.calendar; $("f_recurrence").value=r.recurrence;
   $("f_recurrence").onchange();
-  $("f_day").value = r.day; $("f_month").value = r.month || 1;
-  $("f_send").value = pad(r.send_hour ?? 7) + ":00";
-  $("f_leadDays").value = r.lead_days || 0; $("f_leadHours").value = r.lead_hours || 0;
-  $("f_date").value = ""; $("dateHint").textContent = "";
-  $("formTitle").textContent = "Sửa mục #" + id; $("saveLabel").textContent = "Lưu thay đổi";
-  $("icSave").innerHTML = ICON.check; $("cancelBtn").classList.remove("hide");
-  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  $("f_day").value=r.day; $("f_month").value=r.month||1;
+  $("f_send").value=pad(r.send_hour??7)+":00"; $("f_leadDays").value=r.lead_days||0; $("f_leadHours").value=r.lead_hours||0;
+  $("f_date").value=""; $("dateFieldText").textContent="Bấm để chọn ngày…"; $("dateFieldText").classList.add("ph"); $("dateHint").textContent="";
+  $("formTitle").textContent="Sửa mục #"+id; $("saveLabel").textContent="Lưu thay đổi"; $("icSave").innerHTML=ICON.check; $("cancelBtn").classList.remove("hide");
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 };
-$("cancelBtn").onclick = resetForm;
-function resetForm() {
-  editingId = null;
-  $("f_title").value = ""; $("f_date").value = ""; $("dateHint").textContent = "";
-  $("formTitle").textContent = "Thêm mục nhắc"; $("saveLabel").textContent = "Thêm";
-  $("icSave").innerHTML = ICON.plus; $("cancelBtn").classList.add("hide");
+$("cancelBtn").onclick=resetForm;
+function resetForm(){
+  editingId=null; $("f_title").value=""; $("f_date").value="";
+  $("dateFieldText").textContent="Bấm để chọn ngày…"; $("dateFieldText").classList.add("ph"); $("dateHint").textContent="";
+  $("formTitle").textContent="Thêm mục nhắc"; $("saveLabel").textContent="Thêm"; $("icSave").innerHTML=ICON.plus; $("cancelBtn").classList.add("hide");
 }
 
-window.delItem = async (id) => {
-  const { ok, data } = await apiPost({ op:"delete", id });
-  if (ok && data.ok) loadAll(); else setMsg($("formMsg"), data.error || "Xoá lỗi.", false);
-};
-window.toggleItem = async (id, enabled) => {
-  const { ok, data } = await apiPost({ op:"toggle", id, enabled });
-  if (ok && data.ok) loadAll(); else setMsg($("formMsg"), data.error || "Đổi trạng thái lỗi.", false);
+window.delItem=async(id)=>{ const {ok,data}=await apiPost({op:"delete",id}); if(ok&&data.ok)loadAll(); else setMsg($("formMsg"),data.error||"Xoá lỗi.",false); };
+window.toggleItem=async(id,enabled)=>{ const {ok,data}=await apiPost({op:"toggle",id,enabled}); if(ok&&data.ok)loadAll(); else setMsg($("formMsg"),data.error||"Đổi trạng thái lỗi.",false); };
+
+$("testBtn").onclick=async()=>{
+  setMsg($("formMsg"),"Đang gửi thử…",true);
+  try{ const data=await (await fetch(apiBase()+"/api/test")).json();
+    if(data.ok) setMsg($("formMsg"),"Đã gửi thử thành công (kiểm tra Zalo)",true);
+    else setMsg($("formMsg"),data.error||"Gửi thử thất bại.",false);
+  }catch{ setMsg($("formMsg"),"Lỗi kết nối khi gửi thử.",false); }
 };
 
-$("testBtn").onclick = async () => {
-  setMsg($("formMsg"), "Đang gửi thử…", true);
-  try {
-    const data = await (await fetch(apiBase() + "/api/test")).json();
-    if (data.ok) setMsg($("formMsg"), "Đã gửi thử thành công (kiểm tra Zalo)", true);
-    else setMsg($("formMsg"), data.error || "Gửi thử thất bại.", false);
-  } catch { setMsg($("formMsg"), "Lỗi kết nối khi gửi thử.", false); }
-};
-
-async function loadLog() {
-  try {
-    const data = await (await fetch(apiBase() + "/api/log")).json();
-    const rows = (data.results||[]).map((x) => {
-      const tag = x.status==="sent"
-        ? `<span class="tag sent">${ICON.check} Đã gửi</span>`
-        : `<span class="tag error">${ICON.x} Lỗi</span>`;
+async function loadLog(){
+  try{ const data=await (await fetch(apiBase()+"/api/log")).json();
+    const rows=(data.results||[]).map((x)=>{
+      const tag=x.status==="sent"?`<span class="badge sent">${ICON.check} Đã gửi</span>`:`<span class="badge error">${ICON.x} Lỗi</span>`;
       return `<tr><td class="num">${fmtSolar(x.solar_date)}</td><td>${esc(x.title||"—")}</td><td>${tag}</td></tr>`;
     }).join("");
-    $("logBody").innerHTML = rows || '<tr><td colspan="3" class="meta">Chưa có bản ghi.</td></tr>';
-  } catch { /* ignore */ }
+    $("logBody").innerHTML=rows||'<tr><td colspan="3" class="meta">Chưa có bản ghi.</td></tr>';
+  }catch{}
 }
-function fmtSolar(s){ const [y,m,d]=(s||"").split("-"); return d?`${d}/${m}/${y}`:s; }
+function fmtSolar(s){ const[y,m,d]=(s||"").split("-"); return d?`${d}/${m}/${y}`:s; }
 function esc(s){ return String(s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
-// bật/tắt bằng bàn phím trên switch
-document.addEventListener("keydown", (e) => {
-  const sw = e.target.closest && e.target.closest(".switch");
-  if (sw && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sw.click(); }
-});
+document.addEventListener("keydown",(e)=>{ const sw=e.target.closest&&e.target.closest(".switch"); if(sw&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); sw.click(); } });
 
 loadAll();
 </script>
