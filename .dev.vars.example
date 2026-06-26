@@ -1,0 +1,4 @@
+# Copy file này thành `.dev.vars` để chạy local (`wrangler dev`).
+# KHÔNG commit `.dev.vars` thật.
+ZALO_BOT_TOKEN=123456789:your-zalo-bot-secret
+ZALO_CHAT_ID=your-chat-id

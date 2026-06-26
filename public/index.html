@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nhắc lịch âm/dương · Cấu hình</title>
+<style>
+  :root {
+    --bg:#0f1220; --card:#1a1f35; --line:#2a3150; --fg:#e8ecf5;
+    --muted:#95a0c0; --accent:#f5a623; --accent2:#5b8cff; --ok:#34c759; --err:#ff5a5a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;
+    display:flex; justify-content:center; padding:24px 14px 60px; }
+  .wrap { width:100%; max-width:600px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .card h2 { font-size:13px; margin:0 0 12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  label { display:block; font-size:13px; color:var(--muted); margin:0 0 6px; }
+  input,select { width:100%; padding:10px 12px; border-radius:9px; border:1px solid var(--line);
+    background:#11152a; color:var(--fg); font-size:14px; }
+  .today { display:flex; gap:18px; align-items:baseline; }
+  .today .big { font-size:28px; font-weight:700; color:var(--accent); }
+  .today .meta { color:var(--muted); font-size:13px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .field { margin-bottom:12px; }
+  .hint { font-size:12px; color:var(--accent); margin-top:4px; min-height:15px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button.act { border:0; border-radius:9px; padding:11px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+  .primary { background:var(--accent2); color:#fff; }
+  .ghost { background:#11152a; color:var(--fg); border:1px solid var(--line)!important; }
+  .danger { background:transparent; color:var(--err); border:1px solid var(--line)!important; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px; }
+  .small { padding:6px 10px; font-size:12px; border-radius:8px; }
+  .msg { font-size:13px; min-height:18px; }
+  .msg.ok { color:var(--ok); } .msg.err { color:var(--err); }
+  .item { border:1px solid var(--line); border-radius:11px; padding:12px 14px; margin-bottom:10px; }
+  .item.off { opacity:.5; }
+  .item .t { font-weight:600; font-size:15px; }
+  .item .d { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .item .acts { display:flex; gap:8px; margin-top:10px; align-items:center; }
+  .pill { font-size:11px; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .pill.lunar { color:var(--accent); border-color:var(--accent); }
+  .pill.solar { color:var(--accent2); border-color:var(--accent2); }
+  .switch { margin-left:auto; cursor:pointer; user-select:none; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; }
+  .tag.sent { background:rgba(52,199,89,.16); color:var(--ok); }
+  .tag.error { background:rgba(255,90,90,.16); color:var(--err); }
+  .hide { display:none; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  .warn { color:var(--accent); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🗓️ Nhắc lịch âm / dương</h1>
+  <p class="sub">Tạo nhiều mục nhắc theo lịch Âm/Dương, lặp hàng tháng/hàng năm, chọn giờ gửi và báo trước (ngày + giờ). Gửi qua Zalo.</p>
+
+  <div class="card">
+    <h2>Hôm nay</h2>
+    <div class="today">
+      <div class="big" id="todayLunar">…</div>
+      <div class="meta" id="todaySolar"></div>
+    </div>
+    <p class="warn hide" id="chatWarn">⚠️ Chưa có chat_id Zalo — hãy nhắn cho bot 1 tin để đăng ký nhận.</p>
+  </div>
+
+  <div class="card">
+    <h2>Danh sách nhắc</h2>
+    <div id="list"><p class="meta">Đang tải…</p></div>
+  </div>
+
+  <div class="card">
+    <h2 id="formTitle">Thêm mục nhắc</h2>
+    <div class="field">
+      <label>Tiêu đề</label>
+      <input type="text" id="f_title" placeholder="vd: Rằm, Giỗ ông, Sinh nhật mẹ" />
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>Lịch</label>
+        <select id="f_calendar">
+          <option value="lunar">Âm lịch</option>
+          <option value="solar">Dương lịch</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Lặp lại</label>
+        <select id="f_recurrence">
+          <option value="monthly">Hàng tháng</option>
+          <option value="yearly">Hàng năm</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>📅 Chọn ngày (dương lịch) — tự suy ra ngày cần nhắc</label>
+      <input type="date" id="f_date" />
+      <div class="hint" id="dateHint"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Ngày (1–31)</label>
+        <input type="number" id="f_day" min="1" max="31" value="15" />
+      </div>
+      <div class="field hide" id="monthField">
+        <label>Tháng (1–12)</label>
+        <input type="number" id="f_month" min="1" max="12" value="1" />
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label>Giờ gửi</label>
+        <input type="time" id="f_send" value="07:00" step="3600" />
+      </div>
+      <div class="field">
+        <label>Báo trước (ngày)</label>
+        <input type="number" id="f_leadDays" min="0" max="365" value="0" />
+      </div>
+      <div class="field">
+        <label>Báo trước (giờ)</label>
+        <input type="number" id="f_leadHours" min="0" max="23" value="0" />
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="act primary" id="saveBtn">Thêm</button>
+      <button class="act ghost hide" id="cancelBtn">Huỷ sửa</button>
+      <button class="act ghost" id="testBtn">Gửi thử ngay</button>
+      <span class="msg" id="formMsg"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>⚙️ Kết nối &amp; bảo mật</summary>
+      <div style="margin-top:12px">
+        <label>Worker API URL</label>
+        <input type="text" id="apiUrl" />
+        <div style="height:10px"></div>
+        <label>Admin key (nếu Worker có đặt ADMIN_KEY)</label>
+        <input type="password" id="adminKey" placeholder="bỏ trống nếu chưa đặt" />
+        <span class="msg" id="cfgMsg"></span>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Lịch sử gửi gần đây</h2>
+    <table>
+      <thead><tr><th>Ngày gửi</th><th>Mục</th><th>Trạng thái</th></tr></thead>
+      <tbody id="logBody"><tr><td colspan="3" class="meta">…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const DEFAULT_API = "https://am-lich-reminder.systemadmin-cbc.workers.dev";
+const $ = (id) => document.getElementById(id);
+
+const apiUrlEl = $("apiUrl"), adminKeyEl = $("adminKey");
+apiUrlEl.value = localStorage.getItem("api_url") || DEFAULT_API;
+adminKeyEl.value = localStorage.getItem("admin_key") || "";
+apiUrlEl.onchange = () => { localStorage.setItem("api_url", apiUrlEl.value.trim()); loadAll(); };
+adminKeyEl.onchange = () => localStorage.setItem("admin_key", adminKeyEl.value);
+const apiBase = () => (apiUrlEl.value.trim() || DEFAULT_API).replace(/\/+$/, "");
+
+let editingId = null;
+const setMsg = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "err"); };
+const pad = (n) => String(n).padStart(2, "0");
+
+function humanLead(d, h) {
+  const p = []; if (d) p.push(d + " ngày"); if (h) p.push(h + " giờ");
+  return p.join(" ") || "đúng hôm đó";
+}
+
+// ẩn/hiện tháng theo recurrence
+$("f_recurrence").onchange = () => {
+  $("monthField").classList.toggle("hide", $("f_recurrence").value !== "yearly");
+  if ($("f_date").value) onDate();
+};
+$("f_calendar").onchange = () => { if ($("f_date").value) onDate(); };
+
+// date picker -> suy ra ngày/tháng (âm thì gọi /api/lunar)
+async function onDate() {
+  const v = $("f_date").value;
+  if (!v) return;
+  const yearly = $("f_recurrence").value === "yearly";
+  if ($("f_calendar").value === "lunar") {
+    try {
+      const r = await fetch(apiBase() + "/api/lunar?date=" + v);
+      const l = await r.json();
+      if (l.error) { $("dateHint").textContent = l.error; return; }
+      $("f_day").value = l.day;
+      if (yearly) $("f_month").value = l.month;
+      $("dateHint").textContent = "→ Âm lịch " + l.label + (yearly ? "" : " · lấy ngày " + l.day);
+    } catch { $("dateHint").textContent = "Không gọi được API đổi lịch."; }
+  } else {
+    const [y, m, d] = v.split("-").map(Number);
+    $("f_day").value = d;
+    if (yearly) $("f_month").value = m;
+    $("dateHint").textContent = "→ Dương lịch " + d + "/" + m + (yearly ? "/" + y : "");
+  }
+}
+$("f_date").onchange = onDate;
+
+function ruleText(r) {
+  const cal = r.calendar === "lunar" ? "Âm lịch" : "Dương lịch";
+  const when = r.recurrence === "yearly" ? `Hàng năm · ${r.day}/${r.month}` : `Hàng tháng · ngày ${r.day}`;
+  const send = ` · gửi ${pad(r.send_hour ?? 7)}:00`;
+  const total = (r.lead_days || 0) * 24 + (r.lead_hours || 0);
+  const lead = total > 0 ? ` · báo trước ${humanLead(r.lead_days || 0, r.lead_hours || 0)}` : "";
+  return `${cal} · ${when}${send}${lead}`;
+}
+
+async function apiPost(body) {
+  const r = await fetch(apiBase() + "/api/reminders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Admin-Key": adminKeyEl.value || "" },
+    body: JSON.stringify(body),
+  });
+  return { ok: r.ok, data: await r.json().catch(() => ({})) };
+}
+
+async function loadAll() {
+  try {
+    const r = await fetch(apiBase() + "/api/reminders");
+    const data = await r.json();
+    if (data.today) {
+      $("todayLunar").textContent = "Âm lịch " + data.today.lunar;
+      $("todaySolar").textContent = "Dương lịch " + data.today.solar;
+    }
+    $("chatWarn").classList.toggle("hide", !!data.chatConfigured);
+    if (data.adminRequired && !adminKeyEl.value) setMsg($("cfgMsg"), "Worker yêu cầu admin key để lưu.", false);
+    renderList(data.reminders || []);
+  } catch (e) {
+    $("list").innerHTML = '<p class="msg err">Không kết nối được Worker API. Kiểm tra URL ở ⚙️.</p>';
+  }
+  loadLog();
+}
+
+function renderList(items) {
+  window.__items = items;
+  if (!items.length) { $("list").innerHTML = '<p class="meta">Chưa có mục nào. Thêm bên dưới ↓</p>'; return; }
+  $("list").innerHTML = items.map((r) => `
+    <div class="item ${r.enabled ? "" : "off"}">
+      <div class="t">${esc(r.title)}</div>
+      <div class="d"><span class="pill ${r.calendar}">${r.calendar === "lunar" ? "ÂM" : "DƯƠNG"}</span> ${ruleText(r)}</div>
+      <div class="acts">
+        <button class="small ghost act" onclick='editItem(${r.id})'>Sửa</button>
+        <button class="danger" onclick='delItem(${r.id})'>Xoá</button>
+        <span class="switch" onclick='toggleItem(${r.id}, ${r.enabled ? 0 : 1})'>${r.enabled ? "🟢 Bật" : "⚪ Tắt"}</span>
+      </div>
+    </div>`).join("");
+}
+
+function readForm() {
+  const sendHour = Number(($("f_send").value || "07:00").split(":")[0]);
+  return {
+    title: $("f_title").value.trim(),
+    calendar: $("f_calendar").value,
+    recurrence: $("f_recurrence").value,
+    day: Number($("f_day").value),
+    month: Number($("f_month").value),
+    sendHour,
+    leadDays: Number($("f_leadDays").value),
+    leadHours: Number($("f_leadHours").value),
+  };
+}
+
+$("saveBtn").onclick = async () => {
+  const f = readForm();
+  if (!f.title) return setMsg($("formMsg"), "Nhập tiêu đề.", false);
+  const body = editingId ? { op: "update", id: editingId, ...f } : { op: "create", ...f };
+  $("saveBtn").disabled = true; setMsg($("formMsg"), "Đang lưu…", true);
+  const { ok, data } = await apiPost(body);
+  $("saveBtn").disabled = false;
+  if (ok && data.ok) { setMsg($("formMsg"), "Đã lưu ✓", true); resetForm(); loadAll(); }
+  else setMsg($("formMsg"), data.error || "Lưu thất bại.", false);
+};
+
+window.editItem = (id) => {
+  const r = (window.__items || []).find((x) => x.id === id);
+  if (!r) return;
+  editingId = id;
+  $("f_title").value = r.title;
+  $("f_calendar").value = r.calendar;
+  $("f_recurrence").value = r.recurrence;
+  $("f_recurrence").onchange();
+  $("f_day").value = r.day;
+  $("f_month").value = r.month || 1;
+  $("f_send").value = pad(r.send_hour ?? 7) + ":00";
+  $("f_leadDays").value = r.lead_days || 0;
+  $("f_leadHours").value = r.lead_hours || 0;
+  $("f_date").value = ""; $("dateHint").textContent = "";
+  $("formTitle").textContent = "Sửa mục #" + id;
+  $("saveBtn").textContent = "Lưu thay đổi";
+  $("cancelBtn").classList.remove("hide");
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+};
+$("cancelBtn").onclick = resetForm;
+function resetForm() {
+  editingId = null;
+  $("f_title").value = ""; $("f_date").value = ""; $("dateHint").textContent = "";
+  $("formTitle").textContent = "Thêm mục nhắc";
+  $("saveBtn").textContent = "Thêm";
+  $("cancelBtn").classList.add("hide");
+}
+
+window.delItem = async (id) => {
+  const { ok, data } = await apiPost({ op: "delete", id });
+  if (ok && data.ok) loadAll(); else setMsg($("formMsg"), data.error || "Xoá lỗi.", false);
+};
+window.toggleItem = async (id, enabled) => {
+  const { ok, data } = await apiPost({ op: "toggle", id, enabled });
+  if (ok && data.ok) loadAll(); else setMsg($("formMsg"), data.error || "Đổi trạng thái lỗi.", false);
+};
+
+$("testBtn").onclick = async () => {
+  setMsg($("formMsg"), "Đang gửi thử…", true);
+  try {
+    const r = await fetch(apiBase() + "/api/test");
+    const data = await r.json();
+    if (data.ok) setMsg($("formMsg"), "Đã gửi thử thành công ✓ (kiểm tra Zalo)", true);
+    else setMsg($("formMsg"), data.error || "Gửi thử thất bại.", false);
+  } catch { setMsg($("formMsg"), "Lỗi kết nối khi gửi thử.", false); }
+};
+
+async function loadLog() {
+  try {
+    const r = await fetch(apiBase() + "/api/log");
+    const data = await r.json();
+    const rows = (data.results || []).map((x) => `
+      <tr><td>${fmtSolar(x.solar_date)}</td><td>${esc(x.title || "—")}</td>
+      <td><span class="tag ${x.status}">${x.status === "sent" ? "Đã gửi" : "Lỗi"}</span></td></tr>`).join("");
+    $("logBody").innerHTML = rows || '<tr><td colspan="3" class="meta">Chưa có bản ghi.</td></tr>';
+  } catch { /* ignore */ }
+}
+function fmtSolar(s) { const [y, m, d] = (s || "").split("-"); return d ? `${d}/${m}/${y}` : s; }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+loadAll();
+</script>
+</body>
+</html>

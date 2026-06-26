@@ -1,0 +1,23 @@
+name = "am-lich-reminder"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Cron chạy MỖI GIỜ (đầu giờ). Worker tự kiểm tra từng mục theo "giờ gửi"
+# và "báo trước" để gửi đúng thời điểm. Giờ VN = UTC+7 (lệch chẵn giờ nên khớp đầu giờ).
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+# Múi giờ tính lịch âm. Việt Nam = 7.
+LUNAR_TIMEZONE = "7"
+# Các quy tắc nhắc lưu trong D1 (bảng reminders), chỉnh qua UI - không đặt ở đây.
+
+# Bí mật - KHÔNG đặt ở đây. Nạp bằng lệnh:
+#   wrangler secret put ZALO_BOT_TOKEN
+#   wrangler secret put ZALO_CHAT_ID
+
+# D1 - lưu lịch sử nhắc. database_id điền sau khi chạy `wrangler d1 create`.
+[[d1_databases]]
+binding = "DB"
+database_name = "am-lich-reminder-db"
+database_id = "03c6d5d4-6b1f-4ff0-9e99-c0a7e10c2fd9"
